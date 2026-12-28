@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="DeTLeng Intelligent AI Router — interactive portfolio demonstration"><title>DeTLeng · Intelligent AI Router</title><link rel="stylesheet" href="assets/showcase.css"></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <a class="brand" href="#" data-view="workspace"><span class="brand-mark">D<span>·</span></span><span>DeTLeng<span class="brand-sub">INTELLIGENT AI ROUTER</span></span></a>
+ <div class="workspace-label">WORKSPACE</div>
+ <nav aria-label="Main navigation">
+  <button class="nav active" data-view="workspace"><span>◫</span>AI workspace</button>
+  <button class="nav" data-view="usage"><span>▤</span>Usage & budget</button>
+  <button class="nav" data-view="admin"><span>♙</span>Administration</button>
+  <button class="nav" data-view="about"><span>⌘</span>Architecture</button>
+ </nav>
+ <div class="side-bottom"><div class="side-note"><span class="dot"></span> Showcase environment<small>Local simulation · no API charges</small></div><button id="switch-session" class="session"><span class="avatar">DA</span><span id="session-name">Demo Analyst<small>User preview</small></span><span>⌄</span></button></div>
+</aside>
+<main>
+<header class="topbar"><div class="breadcrumbs">DeTLeng <span>/</span> <strong id="crumb">AI workspace</strong></div><div class="top-right"><span class="status"><i></i> Portfolio demo</span><a class="ghost small" href="index.html">Login portal</a><button class="ghost small" id="reset">Reset demo</button></div></header>
+<div class="content">
+<section id="workspace" class="page">
+ <div class="heading"><div><p class="eyebrow">AI WORKSPACE</p><h1>One prompt. The right AI.</h1><p class="subtitle">Route each task to an eligible model, with spending and token limits in view.</p></div><div class="version">v0.3 showcase</div></div>
+ <div class="metrics" id="metrics"></div>
+ <div class="work-grid">
+  <div class="card composer"><div class="card-head"><div class="heading-small"><span class="mini-icon">✦</span><div><h2>New request</h2><p>Give the router a task to analyze.</p></div></div><span class="pill">No live API calls</span></div>
+   <label for="prompt">Your prompt</label><textarea id="prompt" rows="5" maxlength="6000" placeholder="Describe the question or task you need help with…">Review this JavaScript function, identify potential bugs, and recommend improvements.</textarea>
+   <div class="chips" aria-label="Example prompts"><button data-sample="code">Code review</button><button data-sample="writing">Writing</button><button data-sample="analysis">Research</button><button data-sample="translation">Translation</button></div>
+   <div class="form-row"><div><label for="mode">Routing preference</label><select id="mode"><option value="quality">Best fit</option><option value="economy">Budget conscious</option></select></div><div><label for="output">Max output tokens</label><select id="output"><option value="200">200</option><option value="350" selected>350</option><option value="600">600</option><option value="1000">1,000</option></select></div></div>
+   <div class="form-row manual"><div><label for="model">Model selection</label><select id="model"><option value="auto">Auto — recommended</option></select></div></div>
+   <div class="composer-footer"><span id="input-estimate">Estimated input tokens: —</span><button class="primary" id="run">Run demo request <span>→</span></button></div>
+   <p class="error" id="request-error" role="alert"></p>
+  </div>
+  <div class="card recommendation"><div class="card-head"><div class="heading-small"><span class="mini-icon mint">⇄</span><div><h2>Router recommendation</h2><p>Rule-based ranking · illustrative scores</p></div></div></div><div id="ranking"></div><div class="quiet-note">Fit scores and demo prices are illustrative, not provider benchmarks or current API rates.</div></div>
+ </div>
+ <div class="card response"><div class="card-head"><div class="heading-small"><span class="mini-icon">▤</span><div><h2>Response</h2><p>Simulated result and usage record</p></div></div><span class="pill">DEMO ONLY</span></div><div id="response"><div class="empty"><div class="empty-symbol">↗</div><strong>Ready to route your first request</strong><p>Run a demo request to see the response, model choice and debit.</p></div></div></div>
+</section>
+<section id="usage" class="page" hidden><div class="heading"><div><p class="eyebrow">USAGE & BUDGET</p><h1>Every request accounted for.</h1><p class="subtitle">Explore the simulated usage ledger for the selected demo account.</p></div></div><div id="usage-metrics" class="metrics"></div><div class="card"><div class="card-head"><h2>Request ledger</h2><button class="ghost small" id="export">Export CSV</button></div><div class="table-wrap" id="ledger"></div></div></section>
+<section id="admin" class="page" hidden><div class="heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Manage access and budgets.</h1><p class="subtitle">Change demo permissions, allocations and token limits. No real accounts are created.</p></div></div><div id="admin-content"></div></section>
+<section id="about" class="page" hidden><div class="heading"><div><p class="eyebrow">TECHNICAL ARCHITECTURE</p><h1>Built for controlled AI access.</h1><p class="subtitle">A portfolio-ready prototype of multi-provider routing, authorization and cost control.</p></div></div><div class="architecture card"><h2>Target request flow</h2><div class="flow"><div>Browser<span>User / administrator</span></div><b>→</b><div>Worker<span>Auth & permissions</span></div><b>→</b><div>Router<span>Model selection</span></div><b>→</b><div>AI providers<span>3 tested locally · 1 paused</span></div></div><div class="database">D1 database · profiles, sessions, wallets, usage and audit logs</div><h2>Implementation status</h2><div class="status-list"><p><b>✓</b> Existing Worker API foundation and D1 schema verified in earlier operator tests.</p><p><b>✓</b> Local password hashing, constraint checks and synthetic admin bootstrap passed.</p><p><b>✓</b> This browser demo implements routing, permissions and simulated budget settlement.</p><p><b>✓</b> Local pilot verified on 28 December 2026: real GPT, Claude and Gemini responses, client profile and permission management, session revocation, usage accounting and archived client balances.</p><p><b>○</b> Secure hosted authentication, production secrets, verified pricing, isolated staging and deployment remain pending. Mistral is paused in the local pilot.</p></div><p class="quiet-note">No production database, API keys or real provider requests are used in this showcase.</p></div></section>
+ </div><footer>DeTLeng Intelligent AI Router <span>·</span> From learning to live launch <span>·</span> Interactive portfolio prototype</footer>
+</main></div>
+<dialog id="session-dialog"><div class="dialog-inner"><div class="card-head"><h2>Choose demo session</h2><button class="ghost" id="close-session" aria-label="Close">✕</button></div><p>These are fictional preview accounts. Authentication is not connected; do not enter real credentials.</p><div id="session-options"></div></div></dialog>
+<script type="module" src="src/showcase.js"></script></body></html>
